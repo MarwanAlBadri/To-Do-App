@@ -6,8 +6,6 @@ export default function deleteTask(e,index) {
     if (answer ===false) return;
     const tasks= JSON.parse(localStorage.getItem("tasks"));
     tasks.splice(index,1);
-    console.log(tasks);
     saveToDB("tasks",tasks);
     renderTaskList(tasks);
-    console.log("Task deleted successfully");
 }

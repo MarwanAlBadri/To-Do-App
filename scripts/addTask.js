@@ -1,5 +1,4 @@
-import { render } from "sass";
-import { taskListElement, taskSearchInput } from "./elements";
+import {  taskSearchInput } from "./elements";
 import fetchData from "./fetchData";
 import saveToDB from "./saveToDB";
 import renderTaskList from "./renderTaskList";
@@ -12,7 +11,7 @@ export default function addTask(e) {
     if (!taskValue) return;
     const task={
         value: taskValue,
-        isCompleted: false
+        isCompleted: false,
     }; 
 
     const tasks = fetchData("tasks") || [];

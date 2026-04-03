@@ -1,7 +1,12 @@
 import { taskListElement } from "./elements";
 import initTaskListeners from "./initTaskListeners";
+import renderEmptyState from "./renderEmptyState";
 
 export default function renderTaskList(tasks) {
+    if (tasks?.length === 0){
+        renderEmptyState();
+        return;
+    }
     let taskList ="";
         tasks.forEach(task => {
             taskList += `<li class="TaskList__taskContent${task.isCompleted ? ' TaskList__taskContent--isActive' : ''}">
