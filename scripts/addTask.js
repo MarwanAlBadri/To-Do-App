@@ -1,22 +1,26 @@
-import { taskList, taskSearchInput } from "./elements";
+import { render } from "sass";
+import { taskListElement, taskSearchInput } from "./elements";
+import fetchData from "./fetchData";
+import saveToDB from "./saveToDB";
+import renderTaskList from "./renderTaskList";
 
 export default function addTask(e) {
+    // prevent the default form submission behavior
     e.preventDefault();
     const taskValue = taskSearchInput.value;
+    // if the input is empty, do not add a task
     if (!taskValue) return;
-    taskList.innerHTML += `<li class="TaskList__taskContent">
-        <div class='TaskList__checkbox' tabindex="0" role="button">
-            <img class='TaskList__checkboxImg' src="./assets/icon-checkmark.svg" alt="checkmark" />
-        </div>
-        <div class='TaskList__valueContent'>
-            <p class='TaskList__value'>
-                ${taskValue}
-            </p>
-        <img src="./assets/icon-basket.svg"
-            class='TaskList__deleteIcon'
-            alt="basket-icon"
-        />
-        </div>
-    </li>`;
+    const task={
+        value: taskValue,
+        isCompleted: false
+    }; 
+
+    const tasks = fetchData("tasks") || [];
+    tasks.push(task);
+    // save to local storage
+    saveToDB("tasks", tasks);
+    // re-render the task list with the new task
+    renderTaskList(tasks);
+    // clear the input value after adding the task
     taskSearchInput.value = "";
 }
